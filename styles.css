@@ -472,12 +472,12 @@ h1 {
 }
 
 
-/* Photos from the lab */
+/* Photos from the lab, three in one row and all the same size */
 .lab-photos {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 36px clamp(24px, 3vw, 44px);
-  margin-top: 36px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 32px;
 }
 
 .lab-photos figure {
@@ -489,6 +489,8 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
   border-radius: 4px;
 }
 
@@ -499,15 +501,10 @@ h1 {
   line-height: 1.5;
 }
 
-/* The tall photo stretches so that both columns end at the same height */
-.lab-photos .lab-tall {
-  grid-row: span 2;
-}
-
+/* The refrigerator photo is very tall. This shows the part from the lowest gold plate down to the sample board.
+   A smaller second number moves the view up. */
 .lab-photos .lab-tall img {
-  flex: 1 1 0;
-  min-height: 0;
-  object-fit: cover;
+  object-position: 50% 80%;
 }
 
 /* The names of the outlined layers, each with a line in the colour used on the picture */
@@ -515,6 +512,8 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 22px;
+  /* Narrow on purpose, so WS2 and WSe2 always share the last line */
+  max-width: 200px;
   margin-top: 12px;
   font-size: 16px;
   font-weight: 500;
@@ -721,6 +720,16 @@ h1 {
   .about {
     grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
   }
+
+  /* The lab pictures stay in one row, with a little less space and smaller captions */
+  .lab-photos {
+    gap: 20px;
+  }
+
+  .lab-photos figcaption,
+  .layer-names {
+    font-size: 15px;
+  }
 }
 
 /* Phones: everything becomes one column */
@@ -753,7 +762,6 @@ h1 {
   .about,
   .states,
   .project-grid,
-  .lab-photos,
   .work,
   .experience li {
     grid-template-columns: minmax(0, 1fr);
@@ -763,11 +771,14 @@ h1 {
     max-width: 260px;
   }
 
-  .lab-photos .lab-tall img {
-    flex: none;
-    aspect-ratio: 3 / 5;
-    /* Keeps the sample board at the bottom of the photo in view */
-    object-position: 50% 100%;
+  /* Three pictures side by side would be tiny on a phone, so the row slides sideways instead.
+     It reaches the edges of the screen, so the cut-off picture shows that there is more to see. */
+  .lab-photos {
+    grid-template-columns: repeat(3, 250px);
+    margin-inline: calc(-1 * var(--side-space));
+    padding-inline: var(--side-space);
+    padding-bottom: 12px;
+    overflow-x: auto;
   }
 
   .lattice-panel {
