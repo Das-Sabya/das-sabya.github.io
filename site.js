@@ -9,18 +9,18 @@ const wse2SpacingNm = 0.328;
 // Small screens use a tighter spacing, otherwise too few atoms fit for the moiré pattern to show.
 const largestSpacingPixels = 10;
 const smallestSpacingPixels = 5.5;
-const atomsPerFlakeRadius = 36;
-const dotRadiusFraction = 0.27;
+const atomsPerFlakeRadius = 34;
+const dotRadiusFraction = 0.31;
 
 // The page opens with the layers far apart in angle and settles to the resting angle
 const startingTwistDegrees = 8;
 const restingTwistDegrees = 3;
 const openingMotionMilliseconds = 2600;
 
-const inkColour = "#1a120c";
-const plumColour = "#6d1650";
-const bottomFlakeTint = "#f4b400";
-const topFlakeTint = "rgba(109, 22, 80, 0.10)";
+const bottomAtomColour = "#12999e";
+const topAtomColour = "#262829";
+const bottomFlakeTint = "rgba(18, 153, 158, 0.10)";
+const topFlakeTint = "rgba(38, 40, 41, 0.05)";
 
 // The outline of each flake, as corner points around its own centre.
 // A value of 1 means one flake radius. The edges follow crystal directions, like real exfoliated flakes.
@@ -145,9 +145,9 @@ function showTwist(twistDegrees) {
 
   // The bottom flake stays still. The top flake sits a little up and to the right, so that
   // part of each flake is left uncovered and the visitor can see a plain lattice too.
-  // The distance from the left keeps the left tip of the bottom flake inside the drawing area.
-  const centreX = Math.max(flakeRadiusPixels * 1.12 + 12, width * 0.48);
-  const centreY = height * 0.48;
+  // The small shifts put the pair of flakes in the middle of the drawing area.
+  const centreX = width / 2 - flakeRadiusPixels * 0.05;
+  const centreY = height / 2 + flakeRadiusPixels * 0.11;
   placeFlake(drawing, bottomFlakePicture, centreX - flakeRadiusPixels * 0.14, centreY + flakeRadiusPixels * 0.10, 0, pixelRatio);
   placeFlake(drawing, topFlakePicture, centreX + flakeRadiusPixels * 0.22, centreY - flakeRadiusPixels * 0.08, twistDegrees, pixelRatio);
 
@@ -164,8 +164,8 @@ function prepareFlakes() {
   latticeCanvas.width = Math.round(width * pixelRatio);
   latticeCanvas.height = Math.round(height * pixelRatio);
 
-  // Large enough to fill the space, but small enough that the top corners are not cut off
-  flakeRadiusPixels = Math.min(width * 0.62, height * 0.48);
+  // Both flakes together are about 2.45 radii wide and 1.95 radii tall, so this fits them inside
+  flakeRadiusPixels = Math.min(width / 2.45, height / 1.95);
 
   // Pick the dot spacing from the flake size, within the limits set at the top of this file
   const spacingForThisSize = flakeRadiusPixels / atomsPerFlakeRadius;
@@ -173,8 +173,8 @@ function prepareFlakes() {
 
   // Keep the true size ratio between the two crystals, because the moiré period depends on it
   const ws2SpacingPixels = wse2SpacingPixels * ws2SpacingNm / wse2SpacingNm;
-  bottomFlakePicture = drawFlakePicture(bottomFlakeOutline, flakeRadiusPixels, wse2SpacingPixels, inkColour, bottomFlakeTint, pixelRatio);
-  topFlakePicture = drawFlakePicture(topFlakeOutline, flakeRadiusPixels, ws2SpacingPixels, plumColour, topFlakeTint, pixelRatio);
+  bottomFlakePicture = drawFlakePicture(bottomFlakeOutline, flakeRadiusPixels, wse2SpacingPixels, bottomAtomColour, bottomFlakeTint, pixelRatio);
+  topFlakePicture = drawFlakePicture(topFlakeOutline, flakeRadiusPixels, ws2SpacingPixels, topAtomColour, topFlakeTint, pixelRatio);
 
   showTwist(Number(twistSlider.value));
 }

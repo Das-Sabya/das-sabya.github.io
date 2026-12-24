@@ -1,22 +1,27 @@
 /* The colours and sizes used across the whole site.
    Change a value here and it changes everywhere. */
 :root {
-  /* The yellow is the light in a lithography bay, where blue light would expose the resist */
-  --bay-yellow: #ffc914;
-  --bay-yellow-deep: #f2b500;
+  --main-dark: #262829;
+  --link-colour: #0d6e73;
+  --pale-background: #f4f4f3;
+  --light-tint: #e3e6e5;
+  --button-line: #8f9494;
+  --empty-ring: #838988;
+  --metal-colour: #c7caca;
+  --block-line: #cbcecd;
+  --stack-colour: #1f9095;
 
-  /* The plum is the colour of an oxidised silicon wafer under a microscope */
-  --wafer-plum: #4a1838;
-  --wafer-plum-light: #6b2a52;
-
-  --ink: #1a120c;
-  --ink-soft: #5b5049;
+  --ink: #1f2121;
+  --ink-soft: #5b6060;
   --paper: #ffffff;
-  --line: #e3dcd6;
+  --line: #dee0df;
 
-  --side-space: clamp(20px, 5vw, 80px);
-  --section-space: clamp(64px, 9vw, 128px);
-  --content-width: 1280px;
+  --side-space: clamp(20px, 5vw, 72px);
+  --section-space: clamp(56px, 7vw, 100px);
+  --content-width: 1160px;
+
+  /* The space left and right of the text, which grows on wide screens so lines stay readable */
+  --page-edge: max(var(--side-space), calc((100% - var(--content-width)) / 2));
 }
 
 *,
@@ -30,7 +35,7 @@ html {
   color-scheme: light;
   scroll-behavior: smooth;
   /* Leaves room for the sticky header when a menu link jumps to a section */
-  scroll-padding-top: 60px;
+  scroll-padding-top: 64px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -40,7 +45,7 @@ body {
   color: var(--ink);
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.6;
   overflow-x: clip;
 }
 
@@ -62,25 +67,22 @@ ul {
   list-style: none;
 }
 
-/* Headings use the wide cut of the same typeface, so the page needs only one font family */
 h1,
 h2 {
-  font-stretch: 118%;
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(32px, 4.2vw, 56px);
+  font-size: clamp(28px, 2.9vw, 38px);
 }
 
 h3 {
-  font-size: 21px;
-  font-weight: 650;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
   text-wrap: balance;
 }
 
@@ -95,7 +97,7 @@ sub {
 }
 
 a {
-  color: inherit;
+  color: var(--link-colour);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -105,7 +107,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--link-colour);
   outline-offset: 3px;
 }
 
@@ -119,20 +121,21 @@ a:hover {
   top: 16px;
   z-index: 20;
   padding: 12px 16px;
-  background: var(--ink);
+  background: var(--main-dark);
   color: var(--paper);
 }
 
 /* Every section keeps its text within the same width but lets its colour reach the screen edges */
 .about,
 .research,
+.lab,
 .publications,
 .projects,
 .experience,
 .personal,
 .contact {
   padding-block: var(--section-space);
-  padding-inline: max(var(--side-space), calc((100% - var(--content-width)) / 2));
+  padding-inline: var(--page-edge);
 }
 
 
@@ -145,72 +148,72 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 60px;
-  padding-inline: max(var(--side-space), calc((100% - var(--content-width)) / 2));
-  background: var(--bay-yellow);
+  min-height: 64px;
+  padding-inline: var(--page-edge);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.site-header a {
   color: var(--ink);
+  text-decoration: none;
 }
 
 .site-name {
-  font-weight: 700;
-  font-stretch: 112%;
-  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .site-header nav {
   display: flex;
-  gap: clamp(16px, 2.4vw, 32px);
+  gap: clamp(14px, 2.4vw, 32px);
 }
 
 .site-header nav a {
   padding-block: 12px;
   font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
 }
 
 .site-header nav a:hover {
+  color: var(--link-colour);
   text-decoration: underline;
 }
 
 
 /* The opening screen */
 .hero {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  min-height: min(860px, calc(100svh - 60px));
-  background: var(--bay-yellow);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding-block: clamp(40px, 5vw, 72px);
+  padding-inline: var(--page-edge);
+  border-bottom: 1px solid var(--line);
 }
 
-.hero-text {
-  align-self: center;
-  padding-block: 56px;
-  padding-left: max(var(--side-space), calc((100vw - var(--content-width)) / 2));
-  padding-right: 16px;
-  /* Keeps the words above the crystal drawing if the two ever touch */
-  position: relative;
-  z-index: 2;
+/* The contact section is dark, so its keyboard focus outline has to be white */
+.contact :focus-visible {
+  outline-color: var(--paper);
 }
 
 h1 {
-  font-size: clamp(46px, 6.4vw, 96px);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
-}
-
-.hero-summary {
-  max-width: 25em;
-  margin-top: 28px;
-  font-size: clamp(20px, 1.75vw, 25px);
-  line-height: 1.35;
-  font-weight: 450;
+  font-size: clamp(40px, 4.8vw, 64px);
+  line-height: 1.05;
 }
 
 .hero-role {
-  margin-top: 20px;
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.hero-summary {
+  max-width: 29em;
+  margin-top: 28px;
+  font-size: clamp(19px, 1.55vw, 21px);
+  line-height: 1.5;
 }
 
 .button-row {
@@ -223,69 +226,62 @@ h1 {
 .button {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding-inline: 16px;
-  border: 2px solid var(--ink);
+  min-height: 46px;
+  padding-inline: 18px;
+  border: 1px solid var(--button-line);
   border-radius: 4px;
-  font-weight: 600;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
   text-decoration: none;
   transition: background-color 150ms, color 150ms;
 }
 
 .button:hover,
 .button-solid {
-  background: var(--ink);
-  color: var(--bay-yellow);
+  border-color: var(--main-dark);
+  background: var(--main-dark);
+  color: var(--paper);
 }
 
 .button-solid:hover {
-  background: var(--wafer-plum);
+  border-color: var(--link-colour);
+  background: var(--link-colour);
 }
 
 
-/* The two crystal layers and the slider that twists them */
-.lattice {
-  position: relative;
-  min-height: 560px;
-}
-
+/* The two crystal layers, with the slider that twists them underneath */
 .lattice canvas {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  height: clamp(280px, 33vw, 440px);
   touch-action: pan-y;
 }
 
 .lattice-panel {
-  position: absolute;
-  right: max(var(--side-space), calc((100vw - var(--content-width)) / 2));
-  bottom: 32px;
-  width: min(400px, calc(100% - var(--side-space)));
-  padding: 20px 22px;
-  border-radius: 4px;
-  background: var(--wafer-plum);
-  color: var(--paper);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px 32px;
+  align-items: end;
+  margin-top: 12px;
 }
 
 .lattice-control label {
   display: block;
-  font-weight: 600;
+  font-size: 15px;
 }
 
 .lattice-control input {
   display: block;
   width: 100%;
-  height: 44px;
+  height: 40px;
   margin: 0;
-  accent-color: var(--bay-yellow);
+  accent-color: var(--link-colour);
   cursor: grab;
 }
 
 .lattice-readings {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  display: contents;
 }
 
 .lattice-readings dt {
@@ -293,28 +289,27 @@ h1 {
 }
 
 .lattice-readings dd {
-  font-size: 30px;
-  font-weight: 700;
-  font-stretch: 112%;
-  line-height: 1.2;
-  color: var(--bay-yellow);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.65;
   /* Equal-width digits stop the numbers from jumping sideways while the slider moves */
   font-variant-numeric: tabular-nums;
 }
 
 .lattice-note {
-  margin-top: 12px;
+  grid-column: 1 / -1;
   font-size: 15px;
-  line-height: 1.45;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 
 
 /* The introduction */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: center;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
 }
 
 .about img {
@@ -325,100 +320,88 @@ h1 {
 }
 
 .about-text p {
-  max-width: 36em;
-  margin-top: 18px;
+  max-width: 40em;
+  margin-top: 16px;
 }
 
 .about-text .lead {
-  margin-top: 28px;
-  font-size: clamp(21px, 2vw, 26px);
-  line-height: 1.35;
-  font-weight: 500;
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 1.5;
 }
 
 .award {
-  margin-top: 36px;
-  padding: 24px 26px;
+  margin-top: 32px;
+  padding: 22px 24px;
   border-radius: 4px;
-  background: var(--bay-yellow);
+  background: var(--pale-background);
 }
 
-.award p {
-  margin-top: 8px;
+.award .award-text {
+  margin-top: 6px;
 }
 
 .award a {
   margin-right: 14px;
-  font-weight: 600;
   white-space: nowrap;
 }
 
 
-/* The research story on the plum background */
+/* The research story */
 .research {
-  background: var(--wafer-plum);
-  color: var(--paper);
-}
-
-.research-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
-  gap: 24px clamp(32px, 6vw, 96px);
-  align-items: end;
-}
-
-.research-intro h2 {
-  color: var(--bay-yellow);
+  background: var(--pale-background);
 }
 
 .research-intro p {
+  max-width: 42em;
+  margin-top: 18px;
   font-size: 19px;
 }
 
 .states {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 48px);
-  margin-top: clamp(48px, 6vw, 80px);
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: 44px;
 }
 
 .states svg {
   display: block;
   width: 100%;
   height: auto;
-  background: var(--wafer-plum-light);
+  background: var(--main-dark);
   border-radius: 4px;
 }
 
 .states h3 {
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .states .material {
-  color: var(--bay-yellow);
+  color: var(--ink-soft);
 }
 
 .states p + p {
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
-/* An empty moiré site is a ring and an electron is a solid yellow dot */
+/* An empty moiré site is a ring and an electron is a solid dot */
 .empty-site {
   fill: none;
-  stroke: #b98aa5;
+  stroke: var(--empty-ring);
   stroke-width: 1.5;
 }
 
 .electron {
-  fill: var(--bay-yellow);
+  fill: var(--light-tint);
 }
 
 .method {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 80px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
-  margin-top: clamp(64px, 8vw, 112px);
+  margin-top: clamp(56px, 6vw, 88px);
 }
 
 .method-figure svg {
@@ -430,75 +413,71 @@ h1 {
 .method-figure figcaption {
   margin-top: 12px;
   font-size: 15px;
+  color: var(--ink-soft);
 }
 
 .metal {
-  fill: var(--bay-yellow);
+  fill: var(--metal-colour);
 }
 
 .stack {
-  fill: #7fd1d8;
-  fill-opacity: 0.86;
+  fill: var(--stack-colour);
+  fill-opacity: 0.8;
 }
 
 .wave {
   fill: none;
-  stroke: var(--wafer-plum);
-  stroke-width: 4;
+  stroke: var(--main-dark);
+  stroke-width: 3.5;
   stroke-linecap: round;
 }
 
 .leader {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 1.5;
 }
 
 .on-metal {
   fill: var(--ink);
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.method-text p {
-  margin-top: 14px;
+  font-size: 19px;
+  font-weight: 500;
 }
 
 .method-text h3 {
-  font-size: 26px;
+  font-size: 23px;
+}
+
+.method-text p {
+  margin-top: 12px;
 }
 
 .method-facts {
   display: flex;
   gap: 40px;
-  margin-top: 24px;
+  margin-top: 22px;
 }
 
 .method-facts dt {
   font-size: 15px;
+  color: var(--ink-soft);
 }
 
 .method-facts dd {
   white-space: nowrap;
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 700;
-  font-stretch: 112%;
-  line-height: 1.15;
-  color: var(--bay-yellow);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--link-colour);
 }
 
 
 /* Photos from the lab */
-.lab {
-  padding-top: var(--section-space);
-  padding-inline: max(var(--side-space), calc((100% - var(--content-width)) / 2));
-}
-
 .lab-photos {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 32px clamp(24px, 3vw, 48px);
-  margin-top: 44px;
+  gap: 36px clamp(24px, 3vw, 44px);
+  margin-top: 36px;
 }
 
 .lab-photos figure {
@@ -509,14 +488,15 @@ h1 {
 .lab-photos img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  height: auto;
   border-radius: 4px;
 }
 
 .lab-photos figcaption {
-  max-width: 34em;
+  max-width: 40em;
   margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 /* The tall photo stretches so that both columns end at the same height */
@@ -526,89 +506,115 @@ h1 {
 
 .lab-photos .lab-tall img {
   flex: 1 1 0;
-  aspect-ratio: auto;
   min-height: 0;
+  object-fit: cover;
+}
+
+/* The names of the outlined layers, each with a line in the colour used on the picture */
+.layer-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.layer-names li::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 4px;
+  margin-right: 8px;
+  border-radius: 2px;
+  vertical-align: middle;
+  background: var(--layer-colour);
+}
+
+.layer-names + figcaption {
+  margin-top: 6px;
 }
 
 
 /* Papers and talks */
+.publications {
+  padding-top: 0;
+  /* Leaves some white space above the heading when the menu link jumps here */
+  scroll-margin-top: 32px;
+}
+
 .work {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 9fr);
-  gap: 8px 32px;
-  margin-top: 40px;
-  padding-top: 28px;
-  border-top: 2px solid var(--ink);
+  gap: 6px 32px;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.publications h2 + .work {
+  margin-top: 32px;
 }
 
 .work-type {
-  font-weight: 600;
+  color: var(--ink-soft);
 }
 
 .work h3 {
-  max-width: 30em;
-  font-size: clamp(22px, 2.3vw, 30px);
-  line-height: 1.22;
+  max-width: 36em;
+  font-size: 21px;
 }
 
 .work h3 + p {
-  margin-top: 14px;
+  margin-top: 8px;
 }
 
 .section-link {
-  margin-top: 40px;
-  font-weight: 600;
+  margin-top: 32px;
+  font-weight: 500;
 }
 
 
-/* Projects. The main one is a tall yellow block and the others sit beside it. */
+/* Projects. The main one uses the full width and the others sit in two columns under it. */
 .projects {
-  padding-top: 0;
+  background: var(--pale-background);
 }
 
 .project-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px clamp(28px, 3.4vw, 56px);
-  margin-top: 44px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(32px, 5vw, 72px);
+  margin-top: 32px;
 }
 
 .project-grid article {
-  display: flex;
-  flex-direction: column;
-}
-
-.project-grid p {
-  margin-top: 10px;
+  padding-top: 22px;
+  border-top: 1px solid var(--block-line);
 }
 
 .project-grid .project-main {
-  grid-row: span 2;
-  justify-content: flex-end;
-  padding: clamp(24px, 2.6vw, 40px);
-  border-radius: 4px;
-  background: var(--bay-yellow);
+  grid-column: 1 / -1;
 }
 
 .project-main h3 {
-  font-size: clamp(26px, 2.6vw, 36px);
-  line-height: 1.12;
+  font-size: 24px;
 }
 
-.project-main p:first-of-type {
-  margin-top: 18px;
+.project-main p {
+  max-width: 46em;
 }
 
-.project-tools {
-  font-weight: 600;
+.project-grid p {
+  margin-top: 8px;
 }
 
+.project-tools,
 .project-date {
   color: var(--ink-soft);
 }
 
-.project-main .project-date {
-  color: var(--ink);
+.project-grid .project-date {
+  margin-top: 2px;
 }
 
 
@@ -616,28 +622,19 @@ h1 {
 .experience {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: 64px clamp(40px, 7vw, 112px);
-  background: #f6f1ee;
-}
-
-.experience h2 {
-  font-size: clamp(30px, 3.2vw, 42px);
+  gap: 56px clamp(40px, 6vw, 96px);
 }
 
 .experience li {
   display: grid;
   grid-template-columns: 8em minmax(0, 1fr);
-  gap: 4px 24px;
-  margin-top: 36px;
+  gap: 2px 24px;
+  margin-top: 30px;
 }
 
 .dates {
-  font-weight: 600;
+  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
-}
-
-.experience li h3 + p {
-  margin-top: 4px;
 }
 
 .experience li p + p {
@@ -645,68 +642,56 @@ h1 {
 }
 
 .skills h3 {
-  margin-top: 28px;
-  font-size: 18px;
+  margin-top: 24px;
+  font-size: 17px;
 }
 
 .skills h2 + h3 {
-  margin-top: 36px;
+  margin-top: 30px;
 }
 
 .skills p {
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 
 /* A short personal note between the work and the contact details */
 .personal {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
-  gap: 20px clamp(32px, 6vw, 96px);
-  align-items: end;
-  background: var(--wafer-plum);
-  color: var(--paper);
-}
-
-.personal h2 {
-  color: var(--bay-yellow);
+  padding-top: 0;
 }
 
 .personal p {
-  font-size: clamp(20px, 2vw, 26px);
-  line-height: 1.4;
+  max-width: 42em;
+  margin-top: 14px;
 }
 
 
-/* The closing section goes back to yellow so the page ends where it began */
+/* The closing section is dark so the page has a clear end */
 .contact {
-  background: var(--bay-yellow);
+  padding-block: clamp(48px, 5vw, 72px) 32px;
+  background: var(--main-dark);
+  color: var(--paper);
+}
+
+.contact a {
+  color: var(--paper);
 }
 
 .contact h2 + p {
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .contact-email {
-  margin-top: 28px;
-  font-size: clamp(26px, 5.4vw, 72px);
-  font-weight: 700;
-  font-stretch: 112%;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.contact-email a {
-  text-decoration-thickness: 0.05em;
-  text-underline-offset: 0.12em;
+  margin-top: 20px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
 }
 
 .contact ul {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 28px;
-  margin-top: 36px;
-  font-weight: 600;
+  margin-top: 20px;
 }
 
 .contact li a {
@@ -715,58 +700,35 @@ h1 {
 }
 
 .copyright {
-  margin-top: 24px;
+  margin-top: 32px;
+  font-size: 15px;
+  color: var(--light-tint);
 }
 
 
 /* Tablets and small windows: the drawing moves under the text */
 @media (max-width: 960px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-  }
-
-  .hero-text {
-    padding-block: 48px 8px;
-    padding-right: var(--side-space);
-  }
-
-  .lattice {
-    min-height: 0;
-  }
-
-  .lattice canvas {
-    position: static;
-    display: block;
-    height: clamp(300px, 62vw, 520px);
-  }
-
-  .lattice-panel {
-    position: static;
-    width: 100%;
-    padding: 24px var(--side-space) 28px;
-    border-radius: 0;
-  }
-
-  .research-intro,
+  .hero,
   .method,
-  .personal,
   .experience {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .lattice canvas {
+    height: clamp(260px, 56vw, 460px);
   }
 
-  .project-grid .project-main {
-    grid-column: 1 / -1;
-    grid-row: auto;
+  .about {
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
   }
 }
 
 /* Phones: everything becomes one column */
 @media (max-width: 680px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+
   .site-header {
     flex-direction: column;
     align-items: stretch;
@@ -774,32 +736,31 @@ h1 {
     padding-top: 10px;
   }
 
-  html {
-    scroll-padding-top: 84px;
-  }
-
   .site-header nav {
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
 
   .site-header nav a {
     font-size: 15px;
   }
 
+  /* The menu is short on space here, and the Download CV button is right below it */
+  .site-header nav a[download] {
+    display: none;
+  }
+
   .about,
   .states,
   .project-grid,
-  .work {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+  .lab-photos,
+  .work,
   .experience li {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .lab-photos {
-    grid-template-columns: minmax(0, 1fr);
+  .about img {
+    max-width: 260px;
   }
 
   .lab-photos .lab-tall img {
@@ -807,6 +768,15 @@ h1 {
     aspect-ratio: 3 / 5;
     /* Keeps the sample board at the bottom of the photo in view */
     object-position: 50% 100%;
+  }
+
+  .lattice-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+  }
+
+  .lattice-control {
+    grid-column: 1 / -1;
   }
 
   .on-metal {

@@ -7,7 +7,7 @@
   <!-- The title and description are what Google and link previews show, so keep them short and exact. -->
   <title>Sabyasachi Das, PhD candidate in 2D quantum materials</title>
   <meta name="description" content="Sabyasachi Das is a PhD candidate at the University of Maryland who uses microwaves to study correlated electrons in atomically thin materials.">
-  <meta name="theme-color" content="#ffc914">
+  <meta name="theme-color" content="#ffffff">
 
   <!-- These lines control the card that appears when the link is shared on LinkedIn, Slack or in messages. -->
   <!-- If the web address changes, update the two full links below. -->
@@ -59,6 +59,7 @@
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
+      <a href="Sabyasachi_Das_CV.pdf" download>CV</a>
     </nav>
   </header>
 
@@ -68,13 +69,13 @@
     <section class="hero" id="top">
       <div class="hero-text">
         <h1>Sabyasachi Das</h1>
-        <p class="hero-summary">I stack crystals one layer thick and send microwaves past them to learn how their electrons arrange themselves.</p>
         <p class="hero-role">PhD candidate, Materials Science and Engineering<br>University of Maryland, College Park</p>
+        <p class="hero-summary">I study how electrons order themselves in atomically thin materials, using microwave measurements at temperatures close to absolute zero.</p>
         <div class="button-row">
           <a class="button button-solid" href="mailto:dassabya@umd.edu">Email me</a>
           <!-- To update the CV, replace the PDF file and keep the same file name. -->
           <a class="button" href="Sabyasachi_Das_CV.pdf" download>Download CV</a>
-          <a class="button" href="https://scholar.google.com/citations?user=Oc_vSJQAAAAJ&amp;hl=en">Scholar</a>
+          <a class="button" href="https://scholar.google.com/citations?user=Oc_vSJQAAAAJ&amp;hl=en">Google Scholar</a>
           <a class="button" href="https://www.linkedin.com/in/sabyasachi-das-6a2877137/">LinkedIn</a>
         </div>
       </div>
@@ -105,13 +106,13 @@
     <section class="about" id="about">
       <img src="images/sabyasachi-das.jpg" width="960" height="1200" alt="Portrait of Sabyasachi Das">
       <div class="about-text">
-        <h2>About me</h2>
+        <h2>About</h2>
         <p class="lead">I am a fifth-year PhD candidate in the <a href="https://www.youzhou.org/">You Zhou Lab</a>, co&#8209;advised by Prof. You Zhou and Dr. Neil Zimmerman of NIST.</p>
         <p>My research is in experimental condensed matter physics. I make the chips, design the circuit boards, write the Python code that runs the instruments, and measure the devices in a dilution refrigerator.</p>
         <p>I came to Maryland in 2022 from NISER in India, where I finished a five-year integrated B.S. and M.S. in physics and worked on optoelectronic devices.</p>
         <div class="award">
           <h3>2026 FIAP Ken Hass Outstanding Student Paper Award</h3>
-          <p>Given by the APS Forum on Industrial and Applied Physics for my talk at the Global Physics Summit in Denver. <a href="https://www.youzhou.org/news">Lab news</a> <a href="https://engage.aps.org/fiap/honors/prizes-awards/hass">About the award</a></p>
+          <p class="award-text">Given by the APS Forum on Industrial and Applied Physics for my talk at the Global Physics Summit in Denver. <a href="https://www.youzhou.org/news">Lab news</a> <a href="https://engage.aps.org/fiap/honors/prizes-awards/hass">About the award</a></p>
         </div>
       </div>
     </section>
@@ -119,7 +120,7 @@
     <!-- The research story: what I look for, then how I measure it. -->
     <section class="research" id="research">
       <div class="research-intro">
-        <h2>Electrons that lock into place</h2>
+        <h2>Research</h2>
         <p>In an ordinary metal, electrons move freely. In some atomically thin crystals they repel each other so strongly that they stop and form an ordered pattern, and the material becomes an insulator. I look for these states with microwaves.</p>
       </div>
 
@@ -199,8 +200,15 @@
           <figcaption>The Bluefors dilution refrigerator, opened. The sample board hangs at the bottom, at the coldest end.</figcaption>
         </figure>
         <figure>
-          <img src="images/lab-ws2-wse2-device.jpg" alt="Micrograph of a crystal stack lying across the gap of a waveguide" loading="lazy">
-          <figcaption>A WS<sub>2</sub>/WSe<sub>2</sub> stack lying across the gap of a waveguide. This is the device from my APS talk.</figcaption>
+          <img src="images/lab-device-outlined.jpg" width="993" height="780" alt="Micrograph of a device on a gapped waveguide, with the graphite gate, hBN, WS2 and WSe2 layers outlined in different colours" loading="lazy">
+          <!-- The line colours match the outlines drawn on the picture. -->
+          <ul class="layer-names">
+            <li style="--layer-colour: #c00000">Graphite gate</li>
+            <li style="--layer-colour: #00b050">hBN gate dielectric</li>
+            <li style="--layer-colour: #0070c0">WS<sub>2</sub></li>
+            <li style="--layer-colour: #7030a0">WSe<sub>2</sub></li>
+          </ul>
+          <figcaption>The WS<sub>2</sub>/WSe<sub>2</sub> device from my APS talk, with each layer outlined. Pt marks the platinum contacts of the gapped waveguide.</figcaption>
         </figure>
         <figure>
           <img src="images/lab-gapped-waveguide.jpg" alt="Micrograph of a gapped coplanar waveguide with a 5 micrometer scale bar" loading="lazy">
@@ -245,7 +253,7 @@
 
     <!-- The first project is the main one, so it gets the wide block. -->
     <section class="projects" id="projects">
-      <h2>Projects</h2>
+      <h2>Selected projects</h2>
 
       <div class="project-grid">
         <article class="project-main">
@@ -336,7 +344,7 @@
       </div>
 
       <div class="skills" id="skills">
-        <h2>What I work with</h2>
+        <h2>Skills</h2>
         <h3>Measurement</h3>
         <p>Vector network analyzers and S-parameters, waveform generators, lock-in amplifiers, DC and Hall transport, probe stations, Bluefors and Oxford Triton dilution refrigerators</p>
         <h3>Fabrication</h3>
@@ -359,8 +367,8 @@
   </main>
 
   <footer class="contact" id="contact">
-    <h2>Get in touch</h2>
-    <p>I am happy to talk about 2D materials, microwave measurements or device fabrication.</p>
+    <h2>Contact</h2>
+    <p>I am glad to hear from researchers and collaborators working on 2D materials, microwave measurements or device fabrication.</p>
     <p class="contact-email"><a href="mailto:dassabya@umd.edu">dassabya@umd.edu</a></p>
     <ul>
       <li><a href="https://scholar.google.com/citations?user=Oc_vSJQAAAAJ&amp;hl=en">Google Scholar</a></li>
