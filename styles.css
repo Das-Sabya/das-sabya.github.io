@@ -224,7 +224,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  padding-inline: 20px;
+  padding-inline: 16px;
   border: 2px solid var(--ink);
   border-radius: 4px;
   font-weight: 600;
