@@ -1,0 +1,826 @@
+/* The colours and sizes used across the whole site.
+   Change a value here and it changes everywhere. */
+:root {
+  /* The yellow is the light in a lithography bay, where blue light would expose the resist */
+  --bay-yellow: #ffc914;
+  --bay-yellow-deep: #f2b500;
+
+  /* The plum is the colour of an oxidised silicon wafer under a microscope */
+  --wafer-plum: #4a1838;
+  --wafer-plum-light: #6b2a52;
+
+  --ink: #1a120c;
+  --ink-soft: #5b5049;
+  --paper: #ffffff;
+  --line: #e3dcd6;
+
+  --side-space: clamp(20px, 5vw, 80px);
+  --section-space: clamp(64px, 9vw, 128px);
+  --content-width: 1280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  /* Leaves room for the sticky header when a menu link jumps to a section */
+  scroll-padding-top: 60px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+/* Headings use the wide cut of the same typeface, so the page needs only one font family */
+h1,
+h2 {
+  font-stretch: 118%;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(32px, 4.2vw, 56px);
+}
+
+h3 {
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* The sub tag normally pushes lines apart, which looks uneven in formulas like WSe2 */
+sub {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 20;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Every section keeps its text within the same width but lets its colour reach the screen edges */
+.about,
+.research,
+.publications,
+.projects,
+.experience,
+.personal,
+.contact {
+  padding-block: var(--section-space);
+  padding-inline: max(var(--side-space), calc((100% - var(--content-width)) / 2));
+}
+
+
+/* The bar at the top that stays in view */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 60px;
+  padding-inline: max(var(--side-space), calc((100% - var(--content-width)) / 2));
+  background: var(--bay-yellow);
+  color: var(--ink);
+}
+
+.site-name {
+  font-weight: 700;
+  font-stretch: 112%;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header nav {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+.site-header nav a {
+  padding-block: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+}
+
+
+/* The opening screen */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  min-height: min(860px, calc(100svh - 60px));
+  background: var(--bay-yellow);
+  overflow: hidden;
+}
+
+.hero-text {
+  align-self: center;
+  padding-block: 56px;
+  padding-left: max(var(--side-space), calc((100vw - var(--content-width)) / 2));
+  padding-right: 16px;
+  /* Keeps the words above the crystal drawing if the two ever touch */
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(46px, 6.4vw, 96px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.hero-summary {
+  max-width: 25em;
+  margin-top: 28px;
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.35;
+  font-weight: 450;
+}
+
+.hero-role {
+  margin-top: 20px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms, color 150ms;
+}
+
+.button:hover,
+.button-solid {
+  background: var(--ink);
+  color: var(--bay-yellow);
+}
+
+.button-solid:hover {
+  background: var(--wafer-plum);
+}
+
+
+/* The two crystal layers and the slider that twists them */
+.lattice {
+  position: relative;
+  min-height: 560px;
+}
+
+.lattice canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.lattice-panel {
+  position: absolute;
+  right: max(var(--side-space), calc((100vw - var(--content-width)) / 2));
+  bottom: 32px;
+  width: min(400px, calc(100% - var(--side-space)));
+  padding: 20px 22px;
+  border-radius: 4px;
+  background: var(--wafer-plum);
+  color: var(--paper);
+}
+
+.lattice-control label {
+  display: block;
+  font-weight: 600;
+}
+
+.lattice-control input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--bay-yellow);
+  cursor: grab;
+}
+
+.lattice-readings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.lattice-readings dt {
+  font-size: 15px;
+}
+
+.lattice-readings dd {
+  font-size: 30px;
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.2;
+  color: var(--bay-yellow);
+  /* Equal-width digits stop the numbers from jumping sideways while the slider moves */
+  font-variant-numeric: tabular-nums;
+}
+
+.lattice-note {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+
+/* The introduction */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.about img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.about-text p {
+  max-width: 36em;
+  margin-top: 18px;
+}
+
+.about-text .lead {
+  margin-top: 28px;
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.award {
+  margin-top: 36px;
+  padding: 24px 26px;
+  border-radius: 4px;
+  background: var(--bay-yellow);
+}
+
+.award p {
+  margin-top: 8px;
+}
+
+.award a {
+  margin-right: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* The research story on the plum background */
+.research {
+  background: var(--wafer-plum);
+  color: var(--paper);
+}
+
+.research-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 24px clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+
+.research-intro h2 {
+  color: var(--bay-yellow);
+}
+
+.research-intro p {
+  font-size: 19px;
+}
+
+.states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.states svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--wafer-plum-light);
+  border-radius: 4px;
+}
+
+.states h3 {
+  margin-top: 20px;
+}
+
+.states .material {
+  color: var(--bay-yellow);
+}
+
+.states p + p {
+  margin-top: 8px;
+}
+
+/* An empty moiré site is a ring and an electron is a solid yellow dot */
+.empty-site {
+  fill: none;
+  stroke: #b98aa5;
+  stroke-width: 1.5;
+}
+
+.electron {
+  fill: var(--bay-yellow);
+}
+
+.method {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  margin-top: clamp(64px, 8vw, 112px);
+}
+
+.method-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.method-figure figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.metal {
+  fill: var(--bay-yellow);
+}
+
+.stack {
+  fill: #7fd1d8;
+  fill-opacity: 0.86;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--wafer-plum);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.leader {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.on-metal {
+  fill: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.method-text p {
+  margin-top: 14px;
+}
+
+.method-text h3 {
+  font-size: 26px;
+}
+
+.method-facts {
+  display: flex;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.method-facts dt {
+  font-size: 15px;
+}
+
+.method-facts dd {
+  white-space: nowrap;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.15;
+  color: var(--bay-yellow);
+}
+
+
+/* Photos from the lab */
+.lab {
+  padding-top: var(--section-space);
+  padding-inline: max(var(--side-space), calc((100% - var(--content-width)) / 2));
+}
+
+.lab-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(24px, 3vw, 48px);
+  margin-top: 44px;
+}
+
+.lab-photos figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.lab-photos figcaption {
+  max-width: 34em;
+  margin-top: 12px;
+}
+
+/* The tall photo stretches so that both columns end at the same height */
+.lab-photos .lab-tall {
+  grid-row: span 2;
+}
+
+.lab-photos .lab-tall img {
+  flex: 1 1 0;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+
+/* Papers and talks */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 9fr);
+  gap: 8px 32px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 2px solid var(--ink);
+}
+
+.work-type {
+  font-weight: 600;
+}
+
+.work h3 {
+  max-width: 30em;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.22;
+}
+
+.work h3 + p {
+  margin-top: 14px;
+}
+
+.section-link {
+  margin-top: 40px;
+  font-weight: 600;
+}
+
+
+/* Projects. The main one is a tall yellow block and the others sit beside it. */
+.projects {
+  padding-top: 0;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px clamp(28px, 3.4vw, 56px);
+  margin-top: 44px;
+}
+
+.project-grid article {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-grid p {
+  margin-top: 10px;
+}
+
+.project-grid .project-main {
+  grid-row: span 2;
+  justify-content: flex-end;
+  padding: clamp(24px, 2.6vw, 40px);
+  border-radius: 4px;
+  background: var(--bay-yellow);
+}
+
+.project-main h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.12;
+}
+
+.project-main p:first-of-type {
+  margin-top: 18px;
+}
+
+.project-tools {
+  font-weight: 600;
+}
+
+.project-date {
+  color: var(--ink-soft);
+}
+
+.project-main .project-date {
+  color: var(--ink);
+}
+
+
+/* Experience on the left and skills on the right */
+.experience {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 64px clamp(40px, 7vw, 112px);
+  background: #f6f1ee;
+}
+
+.experience h2 {
+  font-size: clamp(30px, 3.2vw, 42px);
+}
+
+.experience li {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  gap: 4px 24px;
+  margin-top: 36px;
+}
+
+.dates {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.experience li h3 + p {
+  margin-top: 4px;
+}
+
+.experience li p + p {
+  color: var(--ink-soft);
+}
+
+.skills h3 {
+  margin-top: 28px;
+  font-size: 18px;
+}
+
+.skills h2 + h3 {
+  margin-top: 36px;
+}
+
+.skills p {
+  margin-top: 4px;
+}
+
+
+/* A short personal note between the work and the contact details */
+.personal {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 20px clamp(32px, 6vw, 96px);
+  align-items: end;
+  background: var(--wafer-plum);
+  color: var(--paper);
+}
+
+.personal h2 {
+  color: var(--bay-yellow);
+}
+
+.personal p {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.4;
+}
+
+
+/* The closing section goes back to yellow so the page ends where it began */
+.contact {
+  background: var(--bay-yellow);
+}
+
+.contact h2 + p {
+  margin-top: 16px;
+}
+
+.contact-email {
+  margin-top: 28px;
+  font-size: clamp(26px, 5.4vw, 72px);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.contact-email a {
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 36px;
+  font-weight: 600;
+}
+
+.contact li a {
+  display: inline-block;
+  padding-block: 10px;
+}
+
+.copyright {
+  margin-top: 24px;
+}
+
+
+/* Tablets and small windows: the drawing moves under the text */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .hero-text {
+    padding-block: 48px 8px;
+    padding-right: var(--side-space);
+  }
+
+  .lattice {
+    min-height: 0;
+  }
+
+  .lattice canvas {
+    position: static;
+    display: block;
+    height: clamp(300px, 62vw, 520px);
+  }
+
+  .lattice-panel {
+    position: static;
+    width: 100%;
+    padding: 24px var(--side-space) 28px;
+    border-radius: 0;
+  }
+
+  .research-intro,
+  .method,
+  .personal,
+  .experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-grid .project-main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* Phones: everything becomes one column */
+@media (max-width: 680px) {
+  .site-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 10px;
+  }
+
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  .site-header nav {
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .site-header nav a {
+    font-size: 15px;
+  }
+
+  .about,
+  .states,
+  .project-grid,
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-photos .lab-tall img {
+    flex: none;
+    aspect-ratio: 3 / 5;
+    /* Keeps the sample board at the bottom of the photo in view */
+    object-position: 50% 100%;
+  }
+
+  .on-metal {
+    font-size: 27px;
+  }
+}
+
+/* People who turn off motion in their system settings should not get smooth scrolling either */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
+}
